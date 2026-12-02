@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharv Choughule — DEV</title>
+  <meta
+    name="description"
+    content="Portfolio of Atharv Choughule — Developer, AI/ML Researcher, and Software Engineer building all around solutions."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Floating Navigation -->
+  <header class="site-header" id="siteHeader">
+    <button
+      class="menu-trigger"
+      id="menuTrigger"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navDrawer"
+    >
+      <span class="menu-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </header>
+
+  <!-- Fullscreen Navigation Overlay -->
+  <nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <div class="nav-drawer-inner">
+      <div class="nav-drawer-top">
+        <span class="nav-eyebrow"><span class="accent-dot"></span> Navigation</span>
+        <button class="nav-close" id="navClose" type="button" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link"><span>01</span> About &amp; Impact</a></li>
+        <li><a href="#work" class="nav-link"><span>02</span> Research &amp; Projects</a></li>
+        <li><a href="#experience" class="nav-link"><span>03</span> Experience</a></li>
+        <li><a href="#skills" class="nav-link"><span>04</span> Technical Stack</a></li>
+        <li><a href="#education" class="nav-link"><span>05</span> Education &amp; Honors</a></li>
+      </ul>
+
+      <div class="nav-drawer-footer">
+        <div class="nav-contact-col">
+          <span class="meta-label">Direct</span>
+          <a href="mailto:atharv.choughule@gmail.com">atharv.choughule@gmail.com</a>
+          <a href="tel:+919326501727">+91 9326501727</a>
+        </div>
+        <div class="nav-contact-col">
+          <span class="meta-label">Profiles</span>
+          <a href="https://linkedin.com/in/atharvchoughule" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/MonkInCrocs" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">Developer</div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            I engineer high impact tech solutions
+          </h1>
+
+          <div class="cta-pair">
+            <button type="button" class="pill-btn pill-btn--white" data-open-contact>
+              Book a consultation
+            </button>
+            <button
+              type="button"
+              class="circle-arrow-btn"
+              aria-label="Open consultation modal"
+              data-open-contact
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="assets/hero-portrait.png"
+            alt="Atharv Choughule hero illustration"
+            class="hero-portrait"
+          />
+
+          <div class="hero-quote-card">
+            <div class="img-placeholder img-placeholder--avatar" role="img" aria-label="Avatar thumbnail placeholder">
+              <span>Photo</span>
+            </div>
+            <p class="quote-text">
+              <span class="accent-dot inline-dot"></span>
+              Hey, I’m Atharv. I believe great systems don’t happen by accident, they’re engineered. And that’s exactly what I do.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & METRIC SECTION -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <aside class="about-meta">
+          <div class="meta-block">
+            <h2 class="meta-title">Domains:</h2>
+            <p class="meta-items">
+              XR · Deep Learning · Mobile &amp; Web · 3D Modelling · Edge AI · Automation
+            </p>
+          </div>
+
+          <div class="meta-block">
+            <h2 class="meta-title">Built for:</h2>
+            <p class="meta-items">
+              Meta Ray-Ban HUDs · iOS &amp; React Native · 3D envirnoment · AI Solutions · Automation
+            </p>
+          </div>
+
+          <div class="meta-block">
+            <h2 class="meta-title">Base:</h2>
+            <p class="meta-items">Mumbai, India</p>
+          </div>
+        </aside>
+
+        <div class="about-main">
+          <div class="eyebrow">
+            <span class="accent-dot"></span>
+            <span>About</span>
+          </div>
+
+          <p class="about-statement">
+            A product is only as good as the experience it creates for the people using it.
+          </p>
+
+          <div class="stat-row">
+            <div class="stat-number">10+</div>
+            <p class="stat-caption">
+              Projects completed across various domains, with multiple satisfied clients 
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE + FEATURED RESEARCH & PROJECTS BENTO -->
+    <section class="bento-section" id="work">
+      <div class="container">
+        <div class="bento-grid">
+          <!-- Column 1: Signature Portrait Card -->
+          <article class="signature-card">
+            <img
+              src="assets/avatar-card.png"
+              alt="Atharv Choughule portrait"
+              class="signature-img"
+            />
+            <span class="signature-script">Atharv Choughule</span>
+            <div class="signature-footer">
+              <span class="signature-role">Developer</span>
+              <a
+                href="https://github.com/MonkInCrocs"
+                target="_blank"
+                rel="noreferrer"
+                class="signature-pill"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Column 2–4: Publications Column with Dedicated Heading -->
+          <div class="publications-column">
+            <div class="publications-header">
+              <div class="eyebrow">
+                <span class="accent-dot"></span>
+                <span>Publications</span>
+              </div>
+              <h2 class="publications-heading">Peer-reviewed papers &amp; chapters</h2>
+            </div>
+
+            <div class="publications-grid">
+              <!-- Publication 1: IEEE -->
+              <article class="project-card" data-project="marathi-audio">
+                <div class="project-thumb project-thumb--orange project-thumb--logo">
+                  <img
+                    src="assets/pub-ieee.png"
+                    alt="IEEE Xplore logo"
+                    class="pub-logo-img"
+                  />
+                  <span class="project-badge">IEEE · Dec 2024</span>
+                </div>
+                <div class="project-body">
+                  <h3 class="project-title">Classification of Human and Synthesized Audio in Marathi Speech</h3>
+                  <p class="project-meta"><span class="accent-dot inline-dot"></span> ICCCSMD 2024 · Melspectrogram &amp; CNN</p>
+                </div>
+              </article>
+
+              <!-- Publication 2: Springer -->
+              <article class="project-card" data-project="deepfake-video">
+                <div class="project-thumb project-thumb--dark project-thumb--logo">
+                  <img
+                    src="assets/pub-springer.png"
+                    alt="Springer Nature logo"
+                    class="pub-logo-img"
+                  />
+                  <span class="project-badge">Springer LNEE</span>
+                </div>
+                <div class="project-body">
+                  <h3 class="project-title">A Multimodal Approach to Deepfake Detection</h3>
+                  <p class="project-meta"><span class="accent-dot inline-dot"></span> Security, Privacy &amp; Data Analytics · Audio &amp; Facial</p>
+                </div>
+              </article>
+
+              <!-- Publication 3: IGI Global -->
+              <article class="project-card" data-project="vret-engine">
+                <div class="project-thumb project-thumb--light project-thumb--logo">
+                  <img
+                    src="assets/pub-igi.png"
+                    alt="IGI Global logo"
+                    class="pub-logo-img"
+                  />
+                  <span class="project-badge project-badge--dark">IGI Global · Feb 2024</span>
+                </div>
+                <div class="project-body">
+                  <h3 class="project-title">Hydrophobia: An Intense Fear of Water (VRET)</h3>
+                  <p class="project-meta"><span class="accent-dot inline-dot"></span> Book Chapter · pp. 188–220 · Clinical VR</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-actions">
+          <div class="cta-pair">
+            <a href="#experience" class="pill-btn pill-btn--dark">Explore full profile</a>
+            <a
+              href="#experience"
+              class="circle-arrow-btn"
+              aria-label="Jump to experience section"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience-section" id="experience">
+      <div class="container split-layout">
+        <div class="split-left">
+          <div class="eyebrow">
+            <span class="accent-dot"></span>
+            <span>Experience</span>
+          </div>
+          <h2 class="section-heading">Engineering across wearables, mobile &amp; web.</h2>
+        </div>
+
+        <div class="split-right experience-list">
+          <article class="exp-item">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-role">XR Developer</h3>
+                <p class="exp-company">VyuXR Immersive Studios — Thane, India</p>
+              </div>
+              <span class="exp-date">Jul 2026 – Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>
+                Develop and deploy interactive AR/XR experiences and HUD interface applications tailored for Meta Ray-Ban smart glasses and wearable display ecosystems.
+              </li>
+            </ul>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-role">Software Developer &amp; Project Lead</h3>
+                <p class="exp-company">Cindral OPC Pvt. Ltd — Remote</p>
+              </div>
+              <span class="exp-date">Jun 2025 – Jun 2026</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>
+                <strong>Mobile Application Development:</strong> Engineered and maintained cross-platform and native mobile applications using React Native and iOS frameworks.
+              </li>
+              <li>
+                <strong>Client Web Services:</strong> Built, deployed, and maintained custom web applications and backend services for clients, ensuring scalable architecture and reliable delivery.
+              </li>
+              <li>
+                <strong>Project Management &amp; Mentorship:</strong> Directed development lifecycles from pre-incorporation through company launch; supervised and mentored engineering interns via code reviews and sprint planning.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section class="skills-section" id="skills">
+      <div class="container split-layout">
+        <div class="split-left">
+          <div class="eyebrow">
+            <span class="accent-dot"></span>
+            <span>Capabilities</span>
+          </div>
+          <h2 class="section-heading">Technical stack &amp; tools.</h2>
+        </div>
+
+        <div class="split-right skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-label">Languages &amp; Core</h3>
+            <div class="tag-cloud">
+              <span>C++</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Bash / Shell</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-label">XR, Graphics &amp; Vision</h3>
+            <div class="tag-cloud">
+              <span>Meta Wearables / Smart Glasses</span><span>Unity</span><span>OpenCV</span><span>Real-Time Rendering</span><span>Shaders</span><span>Blender</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-label">AI / ML &amp; Frameworks</h3>
+            <div class="tag-cloud">
+              <span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>NumPy</span><span>Librosa</span><span>BERT</span><span>CNNs</span><span>Edge AI</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-label">Tools &amp; Platforms</h3>
+            <div class="tag-cloud">
+              <span>Git</span><span>Linux / Unix</span><span>Docker</span><span>Visual Studio</span><span>Xcode</span><span>React Native</span><span>REST APIs</span><span>Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & LEADERSHIP -->
+    <section class="education-section" id="education">
+      <div class="container split-layout">
+        <div class="split-left">
+          <div class="eyebrow">
+            <span class="accent-dot"></span>
+            <span>Credentials</span>
+          </div>
+          <h2 class="section-heading">Education, certifications &amp; honors.</h2>
+        </div>
+
+        <div class="split-right edu-grid">
+          <div class="edu-card">
+            <span class="edu-year">2021 – 2025</span>
+            <h3 class="edu-title">B.E. in Computer Science &amp; Engineering</h3>
+            <p class="edu-sub">SIES Graduate School of Technology, University of Mumbai</p>
+            <div class="edu-pill">CGPA: 8.14 / 10.0</div>
+          </div>
+
+          <div class="edu-card">
+            <span class="edu-year">Certifications</span>
+            <h3 class="edu-title">Meta iOS Developer &amp; Stanford ML</h3>
+            <p class="edu-sub">Meta iOS Developer Professional Certificate · Machine Learning by Stanford University</p>
+          </div>
+
+          <div class="edu-card edu-card--wide">
+            <span class="edu-year">Leadership &amp; Honors</span>
+            <div class="honors-row">
+              <span>President, Rotaract Club SIES GST (2024–2025)</span>
+              <span>Finalist, IndeHub Hackathon</span>
+              <span>3× Winner, Cognition Technical Competition</span>
+              <span>Member, Google Developer Student Clubs (2022–2024)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMORIES SLIDESHOW GALLERY -->
+      <div class="container memories-block" id="memories">
+        <div class="memories-header">
+          <div class="memories-title-wrap">
+            <div class="eyebrow">
+              <span class="accent-dot"></span>
+              <span>Memories</span>
+            </div>
+            <h3 class="memories-heading">Moments &amp; milestones.</h3>
+          </div>
+
+          <div class="memories-controls">
+            <span class="memories-counter" id="memoriesCounter">01 / 04</span>
+            <button
+              type="button"
+              class="gallery-nav-btn"
+              id="memoriesPrev"
+              aria-label="Previous memory"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M10 3.5L5.5 8L10 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="gallery-nav-btn"
+              id="memoriesNext"
+              aria-label="Next memory"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M6 3.5L10.5 8L6 12.5"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="memories-viewport" id="memoriesViewport">
+          <div class="memories-track" id="memoriesTrack">
+            <figure class="memory-slide">
+              <div class="img-placeholder img-placeholder--memory" role="img" aria-label="Slideshow folder placeholder">
+                <span>Memories Slideshow</span>
+                <small>Drop .png photos into assets/slideshow/</small>
+              </div>
+            </figure>
+          </div>
+        </div>
+
+        <div class="memories-dots" id="memoriesDots" aria-label="Slide pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="eyebrow eyebrow--light">
+            <span class="accent-dot"></span>
+            <span>Available for collaborations</span>
+          </div>
+          <h2 class="footer-headline">Let’s build something remarkable.</h2>
+        </div>
+
+        <div class="cta-pair">
+          <button type="button" class="pill-btn pill-btn--white" data-open-contact>
+            Get in touch
+          </button>
+          <button
+            type="button"
+            class="circle-arrow-btn"
+            aria-label="Open contact modal"
+            data-open-contact
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="mailto:atharv.choughule@gmail.com">atharv.choughule@gmail.com</a>
+          <a href="tel:+919326501727">+91 9326501727</a>
+          <a href="https://linkedin.com/in/atharvchoughule" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/MonkInCrocs" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+        <p class="footer-copy">© 2026 Atharv Choughule · Mumbai, India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="eyebrow">
+        <span class="accent-dot"></span>
+        <span id="modalBadge">Publication</span>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-tech" id="modalTech"></p>
+      <ul class="modal-points" id="modalPoints"></ul>
+      <div class="modal-actions">
+        <a id="modalLink" href="https://github.com/MonkInCrocs" target="_blank" rel="noreferrer" class="pill-btn pill-btn--dark">
+          Read publication ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT / CONSULTATION MODAL -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="eyebrow">
+        <span class="accent-dot"></span>
+        <span>Book a consultation</span>
+      </div>
+      <h3 class="modal-title">Start a conversation with Atharv</h3>
+      <p class="modal-sub">
+        Interested in XR / smart-glasses prototyping, AI/ML engineering, or mobile &amp; web product builds? Send a quick note.
+      </p>
+      <form class="contact-form" id="contactForm">
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" name="name" placeholder="Jane Doe" required />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="jane@company.com" required />
+        </label>
+        <label class="field">
+          <span>Project brief</span>
+          <textarea name="message" rows="3" placeholder="Tell me about what you're building..." required></textarea>
+        </label>
+        <div class="form-footer">
+          <button type="submit" class="pill-btn pill-btn--dark">Send message</button>
+          <a href="mailto:atharv.choughule@gmail.com" class="direct-mail-link">Or email directly ↗</a>
+        </div>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/slideshow/slides.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
