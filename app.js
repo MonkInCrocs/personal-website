@@ -113,23 +113,59 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Contact form handling (opens mailto prefilled + shows confirmation)
+// Contact form handling via Web3Forms
+const WEB3FORMS_ACCESS_KEY = '2a461798-0a17-41a5-8fcb-3186fd69dfe2';
 const contactForm = document.getElementById('contactForm');
+const contactSubmitBtn = document.getElementById('contactSubmitBtn');
 const formStatus = document.getElementById('formStatus');
 
-contactForm?.addEventListener('submit', (e) => {
+contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const data = new FormData(contactForm);
+  if (data.get('botcheck')) return;
+
   const name = String(data.get('name') || '').trim();
   const email = String(data.get('email') || '').trim();
   const message = String(data.get('message') || '').trim();
 
-  const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-  window.location.href = `mailto:atharv.choughule@gmail.com?subject=${subject}&body=${body}`;
+  if (contactSubmitBtn) {
+    contactSubmitBtn.disabled = true;
+    contactSubmitBtn.textContent = 'Sending…';
+  }
+  formStatus.textContent = '';
 
-  formStatus.textContent = 'Opening your mail client with your message prefilled…';
-  contactForm.reset();
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Portfolio Inquiry from ${name}`,
+        from_name: name,
+        name,
+        email,
+        message
+      })
+    });
+
+    const result = await response.json();
+    if (response.ok && result.success) {
+      formStatus.textContent = 'Message sent! Atharv will get back to you soon.';
+      contactForm.reset();
+    } else {
+      formStatus.textContent = result.message || 'Could not send message. Please try emailing directly.';
+    }
+  } catch {
+    formStatus.textContent = 'Network error. Please use "Or email directly ↗" instead.';
+  } finally {
+    if (contactSubmitBtn) {
+      contactSubmitBtn.disabled = false;
+      contactSubmitBtn.textContent = 'Send message';
+    }
+  }
 });
 
 // Memories Slideshow Gallery (auto-loads valid .png files from assets/slideshow/)
