@@ -75,22 +75,78 @@ function closeAllModals() {
   }
 }
 
+function showDetailModal({ badge, title, tech, points, url, urlLabel }) {
+  modalBadge.textContent = badge || 'Details';
+  modalTitle.textContent = title || '';
+  modalTech.textContent = tech || '';
+  modalPoints.innerHTML = (points || []).map((pt) => `<li>${pt}</li>`).join('');
+  if (modalLink) {
+    modalLink.href = url || 'https://github.com/MonkInCrocs';
+    modalLink.textContent = urlLabel || 'Read publication ↗';
+  }
+  openModal(projectModal);
+}
+
 document.querySelectorAll('[data-project]').forEach((card) => {
   card.addEventListener('click', () => {
     const key = card.getAttribute('data-project');
     const data = PROJECTS[key];
     if (!data) return;
-
-    modalBadge.textContent = data.badge;
-    modalTitle.textContent = data.title;
-    modalTech.textContent = data.tech;
-    modalPoints.innerHTML = data.points.map((pt) => `<li>${pt}</li>`).join('');
-    if (modalLink && data.url) {
-      modalLink.href = data.url;
-    }
-    openModal(projectModal);
+    showDetailModal({ ...data, points: data.points, urlLabel: 'Read publication ↗' });
   });
 });
+
+async function loadProjectsFromJson() {
+  try {
+    const res = await fetch('projects.json');
+    if (!res.ok) return;
+    const items = await res.json();
+    if (!Array.isArray(items)) return;
+
+    items.forEach((item) => {
+      const tile = document.querySelector(`.mosaic-wall .${item.slot}`);
+      if (!tile) return;
+
+      const numEl = tile.querySelector('.mosaic-num');
+      const tagEl = tile.querySelector('.mosaic-tag');
+      const titleEl = tile.querySelector('.mosaic-title');
+      const subEl = tile.querySelector('small');
+
+      if (numEl && item.number) numEl.textContent = item.number;
+      if (tagEl && item.tag) tagEl.textContent = item.tag;
+      if (titleEl && item.title) titleEl.textContent = item.title;
+      if (subEl && item.tech) subEl.textContent = item.tech;
+
+      if (item.image) {
+        let bg = tile.querySelector('.mosaic-bg-img');
+        if (!bg) {
+          bg = document.createElement('img');
+          bg.className = 'mosaic-bg-img';
+          bg.loading = 'lazy';
+          tile.prepend(bg);
+        }
+        bg.src = item.image;
+        bg.alt = item.title || 'Project preview';
+        tile.classList.add('has-image');
+      }
+
+      tile.addEventListener('click', () => {
+        showDetailModal({
+          badge: item.tag || 'Project',
+          title: item.title,
+          tech: item.tech,
+          points: item.highlights,
+          url: item.url,
+          urlLabel: item.urlLabel || 'View project ↗'
+        });
+      });
+    });
+  } catch {
+    // Graceful fallback to static HTML placeholders if opened via file://
+  }
+}
+
+loadProjectsFromJson();
 
 document.querySelectorAll('[data-open-contact]').forEach((btn) => {
   btn.addEventListener('click', () => openModal(contactModal));

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "render-monitor-ios",
+    "slot": "tile-p1",
+    "number": "01",
+    "tag": "iOS App · Swift",
+    "title": "RenderMonitor (iOS)",
+    "tech": "Swift · iOS · Real-Time Monitoring",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/RenderMonitor",
+    "urlLabel": "View on GitHub ↗",
+    "highlights": [
+      "Native iOS app for monitoring active render jobs, progress, and completion status on the go.",
+      "Built in Swift for fast, lightweight mobile tracking of render pipelines."
+    ]
+  },
+  {
+    "id": "commentary-box-ios",
+    "slot": "tile-p2",
+    "number": "02",
+    "tag": "iOS · Android · Backend",
+    "title": "Commentary Box (Mobile)",
+    "tech": "Swift · Kotlin · Node.js",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/commentarybox_ios",
+    "urlLabel": "View iOS Repo ↗",
+    "highlights": [
+      "Cross-ecosystem mobile commentary platform with native iOS (Swift) and Android (Kotlin) clients.",
+      "Powered by commentary-box-backend for real-time feeds and match/event updates."
+    ]
+  },
+  {
+    "id": "commentary-box-web",
+    "slot": "tile-p3",
+    "number": "03",
+    "tag": "Web App · HTML/JS",
+    "title": "Commentary Box Website",
+    "tech": "HTML · CSS · JavaScript",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/commentary-box-website",
+    "urlLabel": "View on GitHub ↗",
+    "highlights": [
+      "Web client for Commentary Box delivering live commentary and updates in the browser.",
+      "Built with responsive web standards for desktop and mobile."
+    ]
+  },
+  {
+    "id": "render-monitor-web",
+    "slot": "tile-p4",
+    "number": "04",
+    "tag": "Web App · Dashboard",
+    "title": "Render Monitor Website",
+    "tech": "HTML · CSS · JavaScript",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/render_monitor",
+    "urlLabel": "View on GitHub ↗",
+    "highlights": [
+      "Web dashboard for tracking render pipelines, job status, and completion metrics in real time.",
+      "Complements the RenderMonitor iOS app for cross-device monitoring."
+    ]
+  },
+  {
+    "id": "chair",
+    "slot": "tile-p5",
+    "number": "05",
+    "tag": "iOS · P2P / AirDrop",
+    "title": "ChAir",
+    "tech": "Swift · iOS · Multipeer Connectivity",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/ChAir",
+    "urlLabel": "View on GitHub ↗",
+    "highlights": [
+      "Peer-to-peer iOS communication app built with Apple's AirDrop / Multipeer Connectivity framework.",
+      "Enables nearby device discovery and direct local messaging without internet or central servers."
+    ]
+  },
+  {
+    "id": "live-activity-server",
+    "slot": "tile-p6",
+    "number": "06",
+    "tag": "Backend · TypeScript",
+    "title": "Live Activity Server",
+    "tech": "TypeScript · APNs · Live Activities",
+    "image": "",
+    "url": "https://github.com/MonkInCrocs/live-activity-server",
+    "urlLabel": "View on GitHub ↗",
+    "highlights": [
+      "TypeScript backend service powering real-time iOS Live Activity push updates for Commentary Box.",
+      "Streams live match and commentary events directly to the Commentary Box iOS client."
+    ]
+  }
+]
