@@ -511,7 +511,7 @@ button {
 
 .bento-grid {
   display: grid;
-  grid-template-columns: 1.15fr 3fr;
+  grid-template-columns: 310px 1fr;
   gap: 24px;
   align-items: stretch;
 }
@@ -549,10 +549,12 @@ button {
 
 .signature-card {
   position: relative;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-dark);
-  min-height: 360px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1496,6 +1498,10 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .signature-card {
+    margin-inline: auto;
+  }
+
   .publications-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1589,10 +1595,6 @@ button {
 @media (max-width: 560px) {
   .bento-grid {
     grid-template-columns: 1fr;
-  }
-
-  .signature-card {
-    min-height: 420px;
   }
 
   .exp-header,
