@@ -79,7 +79,13 @@ function showDetailModal({ badge, title, tech, points, url, urlLabel }) {
   modalBadge.textContent = badge || 'Details';
   modalTitle.textContent = title || '';
   modalTech.textContent = tech || '';
-  modalPoints.innerHTML = (points || []).map((pt) => `<li>${pt}</li>`).join('');
+  modalPoints.replaceChildren(
+    ...(points || []).map((pt) => {
+      const li = document.createElement('li');
+      li.textContent = pt;
+      return li;
+    })
+  );
   if (modalLink) {
     modalLink.href = url || 'https://github.com/MonkInCrocs';
     modalLink.textContent = urlLabel || 'Read publication ↗';
