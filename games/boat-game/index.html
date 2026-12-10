@@ -80,37 +80,16 @@
       background: #222222;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 24px;
       font-size: clamp(1.75rem, 3vw, 2.5rem);
       letter-spacing: -0.03em;
     }
 
-    .subtitle {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
     .stage {
       position: relative;
-      width: 100%;
+      width: min(100%, calc((100dvh - 150px) * 16 / 9));
+      margin-inline: auto;
       aspect-ratio: 16 / 9;
       background: var(--surface);
       border-radius: 20px;
@@ -118,11 +97,62 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
     }
 
+    .stage.is-pseudo-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage.is-pseudo-fullscreen #unity-canvas {
+      width: min(100vw, calc(100dvh * 16 / 9));
+      height: min(100dvh, calc(100vw * 9 / 16));
+    }
+
+    .exit-fs-btn {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10000;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(12, 12, 12, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage.is-pseudo-fullscreen .exit-fs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     #unity-canvas {
       width: 100%;
       height: 100%;
       display: block;
       background: var(--surface);
+      touch-action: none;
+    }
+
+    @media (max-width: 768px) and (orientation: portrait) {
+      .stage:not(.is-pseudo-fullscreen) {
+        width: 100%;
+      }
     }
 
     .stage-overlay {
@@ -158,21 +188,6 @@
       transition: width 0.2s ease;
     }
 
-    .setup-note {
-      margin-top: 24px;
-      padding: 20px 24px;
-      border-radius: 14px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .setup-note strong {
-      color: var(--ink);
-    }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.82rem;
@@ -190,14 +205,10 @@
       <button type="button" class="pill-btn pill-btn--dark" id="fullscreenBtn">Fullscreen ↗</button>
     </div>
 
-    <div class="eyebrow">
-      <span class="dot"></span>
-      <span>Unity · WebGL</span>
-    </div>
     <h1>Boat Game</h1>
-    <p class="subtitle">Interactive Unity WebGL build hosted on atharvchoughule.in.</p>
 
     <div class="stage" id="unityStage">
+      <button type="button" class="exit-fs-btn" id="exitFsBtn">✕ Exit</button>
       <canvas id="unity-canvas" tabindex="-1"></canvas>
 
       <div class="stage-overlay" id="stageOverlay">
@@ -210,12 +221,6 @@
         </small>
       </div>
     </div>
-
-    <section class="setup-note">
-      <strong>Unity WebGL Export Checklist (for GitHub Pages):</strong><br />
-      1. In Unity: <strong>Project Settings → Player → WebGL → Publishing Settings → Compression Format</strong>: set to <strong>Disabled</strong> (or enable <strong>Decompression Fallback</strong> if using Gzip, since GitHub Pages does not serve Brotli/Gzip headers).<br />
-      2. Copy your exported <code>Build/</code> files into <code>games/boat-game/Build/</code> using the prefix <code>Build</code> (<code>Build.loader.js</code>, <code>Build.data</code>, <code>Build.framework.js</code>, <code>Build.wasm</code>), or update <code>BUILD_PREFIX</code> in this file.
-    </section>
   </main>
 
   <script>
@@ -232,14 +237,31 @@
     const statusTitle = document.getElementById('statusTitle');
     const statusSub = document.getElementById('statusSub');
     const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const exitFsBtn = document.getElementById('exitFsBtn');
 
-    fullscreenBtn?.addEventListener('click', () => {
+    function toggleFullscreen() {
       if (document.fullscreenElement) {
         document.exitFullscreen();
-      } else {
-        stage?.requestFullscreen?.();
+        return;
       }
-    });
+      if (stage?.classList.contains('is-pseudo-fullscreen')) {
+        stage.classList.remove('is-pseudo-fullscreen');
+        document.body.style.overflow = '';
+        return;
+      }
+      if (stage?.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {
+          stage.classList.add('is-pseudo-fullscreen');
+          document.body.style.overflow = 'hidden';
+        });
+      } else {
+        stage?.classList.add('is-pseudo-fullscreen');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    fullscreenBtn?.addEventListener('click', toggleFullscreen);
+    exitFsBtn?.addEventListener('click', toggleFullscreen);
 
     const config = {
       dataUrl: `${buildUrl}/${BUILD_PREFIX}.data`,
@@ -260,7 +282,6 @@
       })
         .then((unityInstance) => {
           overlay.classList.add('is-hidden');
-          fullscreenBtn?.addEventListener('click', () => unityInstance.SetFullscreen(1), { once: true });
         })
         .catch((err) => {
           statusTitle.textContent = 'Could not start Unity WebGL build';
