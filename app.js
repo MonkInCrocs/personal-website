@@ -136,16 +136,20 @@ async function loadProjectsFromJson() {
         tile.classList.add('has-image');
       }
 
-      tile.addEventListener('click', () => {
-        showDetailModal({
-          badge: item.tag || 'Project',
-          title: item.title,
-          tech: item.tech,
-          points: item.highlights,
-          url: item.url,
-          urlLabel: item.urlLabel || 'View project ↗'
+      if (!item.directLink) {
+        tile.addEventListener('click', () => {
+          showDetailModal({
+            badge: item.tag || 'Project',
+            title: item.title,
+            tech: item.tech,
+            points: item.highlights,
+            url: item.url,
+            urlLabel: item.urlLabel || 'View project ↗'
+          });
         });
-      });
+      } else if (tile.tagName === 'A' && item.url) {
+        tile.href = item.url;
+      }
     });
   } catch {
     // Graceful fallback to static HTML placeholders if opened via file://

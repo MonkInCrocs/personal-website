@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boat Game — Atharv Choughule</title>
+  <meta name="description" content="Play Boat Game — Unity WebGL experience by Atharv Choughule." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #0c0c0c;
+      --soft: #f5f5f5;
+      --ink: #0e0e0e;
+      --muted: #686868;
+      --accent: #ff4d24;
+      --border: rgba(14, 14, 14, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(1140px, calc(100% - 40px));
+      margin-inline: auto;
+      padding: 28px 0 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      background: #ebebeb;
+    }
+
+    .pill-btn--dark {
+      background: var(--surface);
+      color: #ffffff;
+      border-color: var(--surface);
+    }
+
+    .pill-btn--dark:hover {
+      background: #222222;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      text-align: center;
+      color: #ffffff;
+      background: var(--surface);
+    }
+
+    .stage-overlay.is-hidden {
+      display: none;
+    }
+
+    .progress-track {
+      width: min(320px, 80%);
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .setup-note {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .setup-note strong {
+      color: var(--ink);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a href="../../#projects" class="pill-btn">← Back to Portfolio</a>
+      <button type="button" class="pill-btn pill-btn--dark" id="fullscreenBtn">Fullscreen ↗</button>
+    </div>
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      <span>Unity · WebGL</span>
+    </div>
+    <h1>Boat Game</h1>
+    <p class="subtitle">Interactive Unity WebGL build hosted on atharvchoughule.in.</p>
+
+    <div class="stage" id="unityStage">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+      <div class="stage-overlay" id="stageOverlay">
+        <strong id="statusTitle">Loading Unity WebGL…</strong>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <small id="statusSub" style="color: rgba(255,255,255,0.65); max-width: 460px;">
+          Preparing build assets from <code>games/boat-game/Build/</code>
+        </small>
+      </div>
+    </div>
+
+    <section class="setup-note">
+      <strong>Unity WebGL Export Checklist (for GitHub Pages):</strong><br />
+      1. In Unity: <strong>Project Settings → Player → WebGL → Publishing Settings → Compression Format</strong>: set to <strong>Disabled</strong> (or enable <strong>Decompression Fallback</strong> if using Gzip, since GitHub Pages does not serve Brotli/Gzip headers).<br />
+      2. Copy your exported <code>Build/</code> files into <code>games/boat-game/Build/</code> using the prefix <code>Build</code> (<code>Build.loader.js</code>, <code>Build.data</code>, <code>Build.framework.js</code>, <code>Build.wasm</code>), or update <code>BUILD_PREFIX</code> in this file.
+    </section>
+  </main>
+
+  <script>
+    // Change BUILD_PREFIX if your Unity WebGL Build/ files use a different name (e.g. "BoatGame")
+    const BUILD_PREFIX = 'Build';
+    const buildUrl = 'Build';
+    const loaderUrl = `${buildUrl}/${BUILD_PREFIX}.loader.js`;
+
+    const canvas = document.getElementById('unity-canvas');
+    const stage = document.getElementById('unityStage');
+    const overlay = document.getElementById('stageOverlay');
+    const progressTrack = document.getElementById('progressTrack');
+    const progressFill = document.getElementById('progressFill');
+    const statusTitle = document.getElementById('statusTitle');
+    const statusSub = document.getElementById('statusSub');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    fullscreenBtn?.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        stage?.requestFullscreen?.();
+      }
+    });
+
+    const config = {
+      dataUrl: `${buildUrl}/${BUILD_PREFIX}.data`,
+      frameworkUrl: `${buildUrl}/${BUILD_PREFIX}.framework.js`,
+      codeUrl: `${buildUrl}/${BUILD_PREFIX}.wasm`,
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'Atharv Choughule',
+      productName: 'Boat Game',
+      productVersion: '1.0'
+    };
+
+    const script = document.createElement('script');
+    script.src = loaderUrl;
+    script.onload = () => {
+      if (typeof createUnityInstance !== 'function') return;
+      createUnityInstance(canvas, config, (progress) => {
+        progressFill.style.width = `${Math.round(progress * 100)}%`;
+      })
+        .then((unityInstance) => {
+          overlay.classList.add('is-hidden');
+          fullscreenBtn?.addEventListener('click', () => unityInstance.SetFullscreen(1), { once: true });
+        })
+        .catch((err) => {
+          statusTitle.textContent = 'Could not start Unity WebGL build';
+          statusSub.textContent = String(err);
+          progressTrack.style.display = 'none';
+        });
+    };
+    script.onerror = () => {
+      statusTitle.textContent = 'Unity WebGL Build Not Uploaded Yet';
+      statusSub.innerHTML = 'Upload your exported Unity <code>Build/</code> files into <code>games/boat-game/Build/</code> and refresh.';
+      progressTrack.style.display = 'none';
+    };
+
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

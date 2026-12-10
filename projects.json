@@ -88,5 +88,20 @@
       "TypeScript backend service powering real-time iOS Live Activity push updates for Commentary Box.",
       "Streams live match and commentary events directly to the Commentary Box iOS client."
     ]
+  },
+  {
+    "id": "boat-game",
+    "slot": "tile-p7",
+    "number": "07",
+    "tag": "Unity · WebGL Game",
+    "title": "Boat Game",
+    "tech": "Unity · C# · WebGL ↗",
+    "image": "",
+    "url": "games/boat-game/",
+    "directLink": true,
+    "urlLabel": "Play Boat Game ↗",
+    "highlights": [
+      "Interactive Unity WebGL boat game hosted directly on atharvchoughule.in."
+    ]
   }
 ]
