@@ -400,3 +400,27 @@ if (memoriesTrack) {
 
   loadSlideshowPngs();
 }
+
+const pageViewCount = document.getElementById('pageViewCount');
+if (pageViewCount) {
+  if (typeof window.Counter !== 'function') {
+    pageViewCount.textContent = 'Unavailable';
+    console.error('CounterAPI failed to load; page views are unavailable.');
+  } else {
+    const pageViewCounter = new window.Counter({
+      workspace: 'atharv-choughules-team-6508'
+    });
+
+    pageViewCounter.up('page-views')
+      .then((result) => {
+        if (typeof result.value !== 'number' || !Number.isFinite(result.value)) {
+          throw new TypeError('CounterAPI returned an invalid page-view count.');
+        }
+        pageViewCount.textContent = new Intl.NumberFormat().format(result.value);
+      })
+      .catch((error) => {
+        pageViewCount.textContent = 'Unavailable';
+        console.error('Failed to update the CounterAPI page-view count:', error);
+      });
+  }
+}
