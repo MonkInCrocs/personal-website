@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /games/boat-game/Build/
 
 Sitemap: https://atharvchoughule.in/sitemap.xml
